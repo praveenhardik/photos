@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Photos</title>
+  <meta name="description" content="Store, organise and share your photos and videos. 1 TB per account." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='2' y='2' width='9' height='9' rx='2' fill='%23ea4335'/%3E%3Crect x='13' y='2' width='9' height='9' rx='2' fill='%23fbbc04'/%3E%3Crect x='2' y='13' width='9' height='9' rx='2' fill='%2334a853'/%3E%3Crect x='13' y='13' width='9' height='9' rx='2' fill='%234285f4'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/styles.css?v=photos-1" />
+</head>
+<body>
+  <!-- ============ SIGN IN / CREATE ACCOUNT / FORGOT PASSWORD ============ -->
+  <div id="authScreen" class="auth-screen hidden">
+    <div class="auth-card">
+      <div class="brand-row">
+        <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">Photos</span>
+      </div>
+
+      <div id="authTabs" class="auth-tabs" role="tablist">
+        <button type="button" data-auth-tab="login" class="active" role="tab">Sign in</button>
+        <button type="button" data-auth-tab="signup" role="tab">Create account</button>
+      </div>
+
+      <form id="loginForm" class="auth-form" novalidate>
+        <h1>Sign in</h1>
+        <p class="muted">Use the email address you registered with.</p>
+        <label>Email<input id="loginEmail" type="email" autocomplete="username" placeholder="you@example.com" required /></label>
+        <label>Password<span class="pw-wrap"><input id="loginPassword" type="password" autocomplete="current-password" required /><button type="button" class="pw-toggle" data-pw-for="loginPassword" aria-label="Show password" aria-pressed="false"></button></span></label>
+        <button class="btn primary wide" type="submit">Sign in</button>
+        <div class="row-actions">
+          <button type="button" class="link-btn" data-goto="otp-login">Sign in with email OTP</button>
+          <button type="button" class="link-btn" data-goto="forgot">Forgot password?</button>
+        </div>
+      </form>
+
+      <div id="otpLoginView" class="auth-form hidden">
+        <h1>Sign in with OTP</h1>
+        <form id="otpLoginSendForm" class="stack" novalidate>
+          <p class="muted">Enter your email address. We will send a 6-digit OTP valid for 5 minutes.</p>
+          <label>Email<input id="otpLoginEmail" type="email" autocomplete="username" placeholder="you@example.com" required /></label>
+          <button class="btn primary wide" type="submit">Send OTP</button>
+        </form>
+        <form id="otpLoginVerifyForm" class="stack hidden" novalidate>
+          <p id="otpLoginPrompt" class="muted"></p>
+          <label>6-digit OTP<input id="otpLoginCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456" required /></label>
+          <button id="otpLoginVerifyBtn" class="btn primary wide" type="submit">Verify &amp; Sign in</button>
+          <div class="row-actions">
+            <button type="button" class="link-btn" id="otpLoginResend">Send a new OTP</button>
+            <button type="button" class="link-btn" id="otpLoginChangeEmail">Change email</button>
+          </div>
+        </form>
+        <button type="button" class="link-btn" data-goto="login">Back to password sign in</button>
+      </div>
+
+      <form id="signupForm" class="auth-form hidden" novalidate>
+        <h1>Create account</h1>
+        <p class="muted">Any email address works. Every account gets 1 TB of storage.</p>
+        <label>Name<input id="signupName" type="text" autocomplete="name" placeholder="Your name" required /></label>
+        <label>Email<input id="signupEmail" type="email" autocomplete="email" placeholder="you@example.com" required /></label>
+        <label>Password<span class="pw-wrap"><input id="signupPassword" type="password" autocomplete="new-password" minlength="8" placeholder="At least 8 characters" required /><button type="button" class="pw-toggle" data-pw-for="signupPassword" aria-label="Show password" aria-pressed="false"></button></span></label>
+        <label>Confirm password<span class="pw-wrap"><input id="signupConfirm" type="password" autocomplete="new-password" minlength="8" required /><button type="button" class="pw-toggle" data-pw-for="signupConfirm" aria-label="Show password" aria-pressed="false"></button></span></label>
+        <button id="signupSendOtpBtn" class="btn primary wide" type="submit">Send OTP</button>
+        <div id="signupOtpSection" class="stack hidden">
+          <label>6-digit OTP<input id="signupCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456" required /></label>
+          <button id="signupSubmitBtn" class="btn primary wide" type="submit">Create account</button>
+          <div class="row-actions">
+            <button type="button" class="link-btn" id="signupResendOtp">Send a new OTP</button>
+            <button type="button" class="link-btn" id="signupEditBtn">Edit details</button>
+          </div>
+        </div>
+      </form>
+
+      <div id="forgotView" class="auth-form hidden">
+        <h1>Reset password</h1>
+        <form id="forgotForm" class="stack" novalidate>
+          <p class="muted">Enter your email. If an account exists, we send a 6-digit code.</p>
+          <label>Email<input id="forgotEmail" type="email" autocomplete="username" placeholder="you@example.com" required /></label>
+          <button class="btn primary wide" type="submit">Send code</button>
+        </form>
+        <form id="resetForm" class="stack hidden" novalidate>
+          <label>6-digit code<input id="resetCode" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="123456" required /></label>
+          <button id="verifyOtpBtn" class="btn primary wide" type="button">Verify OTP</button>
+          <div id="resetPasswordFields" class="stack hidden">
+            <label>New password<span class="pw-wrap"><input id="resetPassword" type="password" autocomplete="new-password" minlength="8" required /><button type="button" class="pw-toggle" data-pw-for="resetPassword" aria-label="Show password" aria-pressed="false"></button></span></label>
+            <label>Confirm new password<span class="pw-wrap"><input id="resetConfirm" type="password" autocomplete="new-password" minlength="8" required /><button type="button" class="pw-toggle" data-pw-for="resetConfirm" aria-label="Show password" aria-pressed="false"></button></span></label>
+            <button id="resetSubmitBtn" class="btn primary wide" type="submit">Reset password</button>
+          </div>
+          <button type="button" class="link-btn" id="resendCode">Send a new code</button>
+        </form>
+        <button type="button" class="link-btn" data-goto="login">Back to sign in</button>
+      </div>
+
+      <div id="authMsg" class="msg hidden" role="alert"></div>
+    </div>
+  </div>
+
+  <!-- ============ MAIN APP (signed in only) ============ -->
+  <div id="appScreen" class="app hidden">
+    <header class="topbar">
+      <div class="menu-wrap">
+        <button id="menuBtn" class="icon-btn" type="button" aria-label="Menu" aria-expanded="false" aria-haspopup="menu">&#9776;</button>
+        <div id="accountMenu" class="account-menu menu-dropdown hidden" role="menu">
+          <div class="account-menu-head">
+            <div id="profileFullName" class="account-full-name"></div>
+            <div id="profileEmail" class="muted small"></div>
+          </div>
+          <div class="mobile-nav">
+            <button type="button" class="account-menu-item mobile-nav-item" data-view="photos">Photos</button>
+            <button type="button" class="account-menu-item mobile-nav-item" data-view="favorites">Favorites</button>
+            <button type="button" class="account-menu-item mobile-nav-item" data-view="albums">Albums</button>
+            <button type="button" class="account-menu-item mobile-nav-item" data-view="trash">Trash</button>
+          </div>
+          <button id="logoutBtn" class="account-menu-item" type="button" role="menuitem">Sign out</button>
+          <button id="deleteAccountBtn" class="account-menu-item danger-text" type="button" role="menuitem">Delete account</button>
+        </div>
+      </div>
+      <div class="brand-row">
+        <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span class="brand-name">Photos</span>
+      </div>
+      <div class="spacer"></div>
+      <button id="uploadBtn" class="btn primary" type="button">Upload</button>
+      <input id="fileInput" type="file" accept="image/*,video/*" multiple hidden />
+      <div class="account">
+        <span id="accountAvatar" class="avatar" aria-hidden="true"></span>
+        <span id="accountName" class="account-name"></span>
+      </div>
+    </header>
+
+    <aside id="sidebar" class="sidebar">
+      <nav class="nav">
+        <button type="button" class="nav-item active" data-view="photos">Photos</button>
+        <button type="button" class="nav-item" data-view="favorites">Favorites</button>
+        <button type="button" class="nav-item" data-view="albums">Albums</button>
+        <div id="albumNav" class="album-nav"></div>
+        <button type="button" class="nav-item" data-view="trash">Trash</button>
+      </nav>
+      <div class="storage-card">
+        <div class="storage-title">Storage</div>
+        <div class="bar" aria-hidden="true"><span id="storageFill"></span></div>
+        <div id="storageText" class="muted small"></div>
+        <div id="storageCounts" class="muted small"></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="toolbar">
+        <h2 id="viewTitle">Photos</h2>
+        <div class="spacer"></div>
+        <button id="newAlbumBtn" class="btn ghost hidden" type="button">New album</button>
+        <button id="renameAlbumBtn" class="btn ghost hidden" type="button">Rename album</button>
+        <button id="deleteAlbumBtn" class="btn ghost hidden" type="button">Delete album</button>
+        <button id="emptyTrashBtn" class="btn ghost hidden" type="button">Empty trash</button>
+        <button id="selectBtn" class="btn ghost" type="button">Select</button>
+      </div>
+
+      <div id="bulkBar" class="bulkbar hidden">
+        <span id="selCount" class="sel-count"></span>
+        <div id="bulkActions" class="bulk-actions"></div>
+        <button id="bulkCancel" class="btn ghost" type="button">Cancel</button>
+      </div>
+
+      <div id="dropHint" class="drop-hint hidden">Drop photos and videos here to upload</div>
+      <section id="albumsGrid" class="album-grid hidden" aria-label="Albums"></section>
+      <section id="mediaGrid" class="grid" aria-label="Photos and videos"></section>
+      <div id="emptyState" class="empty hidden"></div>
+      <div class="more-wrap"><button id="loadMore" class="btn ghost hidden" type="button">Load more</button></div>
+    </main>
+
+    <div id="uploadPanel" class="upload-panel hidden" aria-live="polite">
+      <div class="upload-head">
+        <span id="uploadTitle">Uploading</span>
+        <button id="uploadClose" class="icon-btn" type="button" aria-label="Hide">&times;</button>
+      </div>
+      <div id="uploadList" class="upload-list"></div>
+    </div>
+
+    <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Photo viewer">
+      <div class="lb-top">
+        <div class="lb-meta">
+          <div id="lbName" class="lb-name"></div>
+          <div id="lbDate" class="muted small"></div>
+        </div>
+        <div class="lb-actions">
+          <button id="lbFav" class="btn ghost" type="button">Favorite</button>
+          <a id="lbDownload" class="btn ghost" href="#" download>Download</a>
+          <button id="lbTrash" class="btn ghost" type="button">Move to trash</button>
+          <button id="lbClose" class="icon-btn" type="button" aria-label="Close">&times;</button>
+        </div>
+      </div>
+      <button id="lbPrev" class="lb-nav lb-prev" type="button" aria-label="Previous">&#8249;</button>
+      <div id="lbStage" class="lb-stage"></div>
+      <button id="lbNext" class="lb-nav lb-next" type="button" aria-label="Next">&#8250;</button>
+    </div>
+
+    <div id="modal" class="modal hidden" role="dialog" aria-modal="true">
+      <form id="modalForm" class="modal-card" novalidate>
+        <h3 id="modalTitle"></h3>
+        <input id="modalInput" type="text" maxlength="80" class="hidden" />
+        <div id="modalList" class="modal-list hidden"></div>
+        <div class="modal-actions">
+          <button id="modalCancel" class="btn ghost" type="button">Cancel</button>
+          <button id="modalOk" class="btn primary" type="submit">OK</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <script src="/app.js?v=photos-1"></script>
+</body>
+</html>

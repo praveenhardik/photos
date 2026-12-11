@@ -1,0 +1,19 @@
+{
+  "name": "photos-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Google Photos style photo and video library. Any email can sign up. 1 TB per account.",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --watch --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --test --disable-warning=ExperimentalWarning tests/photos.test.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "nodemailer": "^10.6.4"
+  }
+}
